@@ -6,6 +6,20 @@ All notable changes to `phil/error-tracking` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.3-alpha - 2026-12-15
+
+### Changed
+
+- `RequestSummary::anonymized()` is documented as a technique, not a status: the address it keeps, beside the time, the
+  route and the headers of an event, stays personal information.
+
+### Security
+
+- `Scrubber` filters the whole credentials of an address, with or without a password, up to the last `@` of its
+  authority: a token alone in the user name (`https://ghp_token@localhost/`), or one with characters an e-mail address
+  does not take (`https://t~k!n@example.com/`), was kept in the message, the address and the headers of an event, and
+  so in the store and on the pages that show it.
+
 ## 0.1.2-alpha - 2026-12-08
 
 ### Security

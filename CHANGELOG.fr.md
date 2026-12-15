@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=dd9f54e290eed6d63890e776c8f1cfb548b2a75a04d880e14d75144cc55b7edb -->
+<!-- phil-dev source-sha256=3f42ba34c591289f5c1abc07eed33853e08e164e173f33cc32385fc3630bcf9d -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,7 +7,21 @@ Tous les changements notables de `phil/error-tracking` sont consignés dans ce f
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.3-alpha - 2026-12-15
+
+### Modifié
+
+- `RequestSummary::anonymized()` est documentée comme une technique, pas un statut : l'adresse qu'elle garde, à côté de
+  l'heure, de la route et des en-têtes d'un événement, reste un renseignement personnel.
+
+### Sécurité
+
+- `Scrubber` filtre toute l'identification d'une adresse, avec ou sans mot de passe, jusqu'au dernier `@` de son
+  autorité : un jeton seul dans le nom d'utilisateur (`https://ghp_token@localhost/`), ou un jeton aux caractères
+  qu'une adresse courriel ne prend pas (`https://t~k!n@example.com/`), restait dans le message, l'adresse et les
+  en-têtes d'un événement, donc dans le stockage et sur les pages qui l'affichent.
+
+## 0.1.2-alpha - 2026-12-08
 
 ### Sécurité
 
