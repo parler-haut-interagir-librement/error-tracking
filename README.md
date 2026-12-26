@@ -1,5 +1,7 @@
 # phil/error-tracking
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/error-tracking/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/error-tracking)
+
 **The errors of an application, kept at home: grouped, scrubbed of personal data, and told apart as new, repeated or
 back again.**
 
@@ -47,6 +49,7 @@ and the alerts to a Symfony application.
 | [Extension points](doc/extension-points.md) | The store, the throttle and the alerter of the application. |
 | [Testing](doc/testing.md) | The library's tests, mutation bar and benchmarks. |
 | [Reference](doc/reference.md) | Every type of the library, with its role. |
+| [Upgrade](UPGRADE.md) | What changes from one minor version to the next, and what to do. |
 
 ## Quick start
 
