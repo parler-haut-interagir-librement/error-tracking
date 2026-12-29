@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=880b3aaa5a2117e13d048bd7314016606d1d4476847f94a9bba91ed9b79724e6 -->
+<!-- phil-dev source-sha256=62e7fe5641185c6909f8e9023952400f0dbd8d66ef9f1e44208afe1016c46f75 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/error-tracking` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-29
+
+### Modifié
+
+- Un octet invalide d'un texte devient `U+FFFD` plutôt que `?`. Un groupe dont le message ou le fichier en contenait un
+  change d'empreinte une fois, tout comme un groupe dont le message contenait une adresse courriel accentuée.
+
+### Sécurité
+
+- `Scrubber` filtre en entier une adresse courriel accentuée ou écrite dans un autre alphabet. `andré@example.net` et
+  `joe@exämple.com` étaient gardées, et seule la fin d'`élodie@example.net` était filtrée. Les accents sont aussi lus
+  quand JSON les échappe, quand une adresse web les encode et quand le texte n'est pas de l'UTF-8 valide. Les événements
+  et les groupes déjà gardés contiennent ces adresses jusqu'à leur purge.
 
 ## 0.2.0-alpha - 2026-12-26
 
